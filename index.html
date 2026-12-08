@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badmus Adewale Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one dark screening room. A full-bleed eclipse loop carries the headline inside
+   the moon's disc; three tilted frames rise from the bottom edge; below, each service gets
+   one large piece of archive media. Single theme by choice. */
+:root{
+  --bg:#0F0906;
+  --bg-2:#1A110A;
+  --ink:#F5EEE4;
+  --muted:#BBAA95;
+  --line:rgba(245,238,228,.16);
+  --amber:#E9A65C;
+  --paper:#E7D5BD;
+  --paper-ink:#1A120B;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4.5vw,56px)}
+.caps{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
+h3{font-size:clamp(1.9rem,3.4vw,2.9rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#000;font:500 .92rem var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:17px 30px;border:1px solid #fff;border-radius:2px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{background:#fff;color:#000}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:#0c0704;display:flex;flex-direction:column;min-height:clamp(700px,62vw,940px)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(10,6,3,.78) 0,rgba(10,6,3,0) 22%,rgba(10,6,3,0) 62%,rgba(10,6,3,.82) 100%),
+  radial-gradient(ellipse at 50% 46%,rgba(10,6,3,.25) 0,rgba(10,6,3,0) 45%)}
+.nav{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px 24px;padding:22px clamp(18px,3vw,40px)}
+.brand{font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.brand svg{width:30px;height:30px;flex:none}
+.nav ul{display:flex;gap:clamp(18px,3vw,44px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:6px 0;border-bottom:1px solid transparent}
+.nav ul a:hover{border-color:#fff}
+.nav .right{display:flex;justify-content:flex-end;align-items:center;gap:26px}
+.nav .right .tel{text-decoration:none;font-size:.9rem;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav .btn{padding:14px 24px}
+.hero-copy{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px 36px}
+.hero-copy h1{font-size:clamp(3rem,6.6vw,6rem);line-height:.96;text-shadow:0 2px 40px rgba(0,0,0,.55)}
+.hero-copy .btn{margin-top:34px}
+.hero-copy p{margin-top:22px;font-size:1.02rem;text-shadow:0 1px 18px rgba(0,0,0,.8)}
+
+.cards{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:clamp(14px,2.4vw,40px);align-items:start;height:clamp(170px,19vw,280px);padding:0 0;margin:0 -4vw}
+.card{display:block;text-decoration:none;border-radius:6px 6px 0 0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);min-width:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card .bar{display:flex;justify-content:space-between;gap:12px;padding:14px 18px 0;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.card-doc{background:#16100B;color:#9C9388;transform:translateY(34px) rotate(-3.5deg);transform-origin:right top;height:420px}
+.card-doc .big{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,8vw,7.4rem);letter-spacing:-.05em;line-height:.9;margin:10px 0 0 -.9em;color:#8F9796;white-space:nowrap}
+.card-doc img{margin:14px 18px 0;width:calc(100% - 36px);aspect-ratio:16/9;object-fit:cover;filter:sepia(.3) brightness(.85)}
+.card-anim{background:var(--paper);color:var(--paper-ink);height:460px}
+.card-anim .bar{font-family:var(--body);padding:16px 22px 0;font-size:.74rem}
+.card-anim .big{font-family:var(--serif);font-size:clamp(4rem,12.5vw,11.5rem);line-height:.86;letter-spacing:-.02em;text-align:center;white-space:nowrap;margin-top:4px}
+.card-anim video{width:46%;margin:-7% auto 0;border-radius:3px;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.card-res{background:#8E877E;color:#15100B;transform:translateY(26px) rotate(3deg);transform-origin:left top;height:420px}
+.card-res img{margin:16px 18px 0;width:calc(100% - 36px);aspect-ratio:4/3;object-fit:cover}
+.card:hover{transform:translateY(-8px)}
+.card-doc:hover{transform:translateY(20px) rotate(-3.5deg)}
+.card-res:hover{transform:translateY(12px) rotate(3deg)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,9vw,130px) 0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px clamp(24px,6vw,90px);align-items:start}
+.about > *{min-width:0}
+.about .lead{font-family:var(--display);font-weight:300;font-size:clamp(1.55rem,3.1vw,2.6rem);line-height:1.16;letter-spacing:-.025em;max-width:26ch;max-width:min(100%,30em)}
+.about .lead em{font-style:normal;color:var(--amber)}
+.muted{color:var(--muted)}
+
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;margin-bottom:clamp(36px,6vw,80px)}
+.svc-head p{max-width:36ch;color:var(--muted)}
+.svc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,6vw,96px);align-items:center;padding:clamp(28px,4.5vw,60px) 0;border-top:1px solid var(--line)}
+.svc > *{min-width:0}
+.svc:nth-of-type(even) figure{order:2}
+.svc figure{margin:0}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2);border-radius:3px}
+.media > img,.media > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{margin-top:10px;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+.svc .txt p{margin-top:18px;color:var(--muted);max-width:44ch}
+.svc ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.svc li{padding:11px 0;border-top:1px solid var(--line);font-size:.95rem;display:flex;gap:14px;align-items:baseline}
+.svc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none;transform:translateY(-2px)}
+
+/* editing: filmstrip */
+.strip{position:absolute;left:0;right:0;bottom:0;height:24%;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:3px;background:rgba(8,5,3,.86)}
+.strip i{background-size:cover;background-position:center;border-radius:1px}
+.strip b{position:absolute;top:-8px;bottom:0;left:38%;width:2px;background:var(--amber);animation:scrub 9s linear infinite}
+.strip b::before{content:"";position:absolute;left:-6px;top:0;border:7px solid transparent;border-top-color:var(--amber)}
+@keyframes scrub{from{left:1%}to{left:99%}}
+.tc{position:absolute;top:14px;left:16px;font:500 .8rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:rgba(8,5,3,.7);padding:5px 9px;border-radius:2px;font-variant-numeric:tabular-nums}
+.tc::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5482C;margin-right:8px}
+/* content: format frames */
+.fmt{position:absolute;border:1.5px solid rgba(255,255,255,.9);display:flex;align-items:flex-end;padding:8px 10px;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px #000;line-height:1.2}
+.fmt.wide{left:6%;right:39%;top:24%;aspect-ratio:16/9}
+.fmt.tall{right:6%;top:10%;bottom:10%;aspect-ratio:9/16;border-color:var(--amber);color:var(--amber)}
+/* documentary lower third */
+.lower{position:absolute;left:5%;bottom:8%;padding:10px 16px 11px;background:rgba(10,6,3,.82);border-left:3px solid var(--amber)}
+.lower strong{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem;letter-spacing:-.01em;line-height:1.1}
+.lower span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* research: route on map */
+.route{position:absolute;inset:0;width:100%;height:100%}
+.route path{fill:none;stroke:#fff;stroke-width:.7;stroke-dasharray:2.2 2;animation:dash 2.4s linear infinite;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9))}
+@keyframes dash{to{stroke-dashoffset:-8.4}}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #C7361D;box-shadow:0 2px 10px rgba(0,0,0,.7);transform:translate(-50%,-50%)}
+.tag{position:absolute;transform:translate(12px,-50%);background:#fff;color:#15100B;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:2px;white-space:nowrap}
+
+/* band */
+.band{position:relative;padding:0;min-height:clamp(420px,52vw,720px);display:flex;align-items:flex-end;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,3,.88) 0,rgba(10,6,3,.25) 55%,rgba(10,6,3,0) 100%),linear-gradient(0deg,rgba(10,6,3,.7),rgba(10,6,3,0) 45%)}
+.band .wrap{position:relative;z-index:1;width:100%;padding-top:60px;padding-bottom:clamp(36px,6vw,80px)}
+.band h2{max-width:12ch}
+.band p{margin-top:16px;font-size:.78rem;color:var(--muted)}
+
+/* process */
+.steps{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(16px,2.4vw,36px);counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--ink);padding-top:18px}
+.steps li::before{content:"0" counter(s);font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--amber);display:block}
+.steps strong{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:-.02em;margin-top:14px}
+.steps span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem}
+
+/* styles list */
+.looks{background:var(--paper);color:var(--paper-ink)}
+.looks .caps{color:#6B5A47}
+.looks ul{list-style:none;margin:22px 0 0;padding:0}
+.looks li{font-family:var(--serif);font-size:clamp(2.1rem,6.2vw,5.4rem);line-height:1.04;letter-spacing:-.015em;padding:.12em 0;border-bottom:1px solid rgba(26,18,11,.22);display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.looks li small{font-family:var(--body);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#6B5A47;white-space:nowrap}
+
+/* contact */
+.contact{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,12vw,170px) 0}
+.contact > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.contact::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,7,4,.2),rgba(12,7,4,.85) 75%)}
+.contact .wrap{position:relative;z-index:1}
+.contact h2{font-size:clamp(2.6rem,7vw,5.8rem);max-width:13ch;margin:14px auto 0}
+.phone{display:inline-block;margin-top:34px;font-family:var(--display);font-weight:300;font-size:clamp(1.9rem,5vw,3.4rem);letter-spacing:-.02em;text-decoration:none;font-variant-numeric:tabular-nums;border-bottom:1px solid rgba(255,255,255,.5)}
+.contact .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.contact .where{margin-top:28px;color:var(--muted)}
+
+footer{padding:36px 0 44px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px clamp(24px,6vw,90px)}
+footer p + p{margin-top:8px}
+footer strong{color:var(--ink);font-weight:500}
+
+@media (max-width:980px){
+  .nav{grid-template-columns:1fr auto}
+  .nav ul{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hero{min-height:0}
+  .hero-copy{padding:56px 18px 44px}
+  .nav .right .tel{display:none}
+  .cards{grid-template-columns:minmax(0,1fr);margin:0 18px;height:190px}
+  .card-doc,.card-res{display:none}
+  .card-anim .big{font-size:22vw}
+  .about,.svc,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .svc:nth-of-type(even) figure{order:0}
+  .looks li small{display:none}
+}
+@media (max-width:460px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .contact .btn{flex:1 1 100%}
+  .nav .btn{padding:12px 16px;font-size:.8rem}
+  .brand{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .strip b,.route path{animation:none}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <video class="bg" autoplay muted loop playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="15" r="7" fill="currentColor"/></svg>
+      Badmus Adewale
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#looks">Styles</a></li>
+    </ul>
+    <div class="right">
+      <a class="tel" href="tel:+2348062424559">+234 806 242 4559</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </nav>
+
+  <div class="hero-copy">
+    <h1>Research it.<br>Make it move.</h1>
+    <a class="btn" href="#contact">Start a project</a>
+    <p>AI video, documentary and YouTube animation by Badmus Adewale.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card card-doc" href="#documentary" aria-label="Documentary-style videos">
+      <div class="bar"><span>Documentary</span><span>16:9</span></div>
+      <div class="big">History</div>
+      <img src="media/doc.jpg" alt="">
+    </a>
+    <a class="card card-anim" href="#animation" aria-label="YouTube animation">
+      <div class="bar"><span>Animation</span><span>Frame by frame</span><span>12 fps</span></div>
+      <div class="big">In Motion</div>
+      <video autoplay muted loop playsinline poster="media/horse.jpg" aria-hidden="true"><source src="media/horse.mp4" type="video/mp4"></video>
+    </a>
+    <a class="card card-res" href="#research" aria-label="Deep research">
+      <div class="bar"><span>Research / Maps</span><span>Sources</span></div>
+      <img src="media/alexandria.jpg" alt="">
+    </a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap about">
+      <p class="caps muted">About</p>
+      <p class="lead">I'm Badmus Adewale, an AI video creator in Nigeria. I research, script, produce and edit videos for YouTube, from <em>documentaries</em> to <em>animated explainers</em>, and I do the deep research that tells a channel what to make next.</p>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="svc-head">
+        <div><p class="caps muted">Services</p><h2 style="margin-top:12px">Five ways to<br>work with me</h2></div>
+        <p>Hire me for one stage or the whole video, from a blank page to a finished upload.</p>
+      </div>
+
+      <article class="svc" id="editing">
+        <figure>
+          <div class="media">
+            <img src="media/lightning.jpg" alt="A single bolt of lightning against a dark sky" style="object-position:50% 38%">
+            <span class="tc" id="tc">00:00:03:10</span>
+            <div class="strip" aria-hidden="true">
+              <i style="background-image:url(media/cygnus.jpg)"></i><i style="background-image:url(media/lightning.jpg)"></i><i style="background-image:url(media/moon.jpg)"></i><i style="background-image:url(media/comet.jpg)"></i><i style="background-image:url(media/hero.jpg)"></i><i style="background-image:url(media/fencer.jpg)"></i>
+              <b></b>
+            </div>
+          </div>
+          <figcaption>Image: Charles Moussette, Spiral of Lightning in a Thunderstorm, 1886.</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>AI video editing</h3>
+          <p>Raw clips, AI generations and voiceover cut into one tight video, with the pacing, camera moves and sound that keep people watching.</p>
+          <ul><li>Cutting and pacing to the voiceover</li><li>Captions, music and sound effects</li><li>Colour and finishing for upload</li></ul>
+        </div>
+      </article>
+
+      <article class="svc" id="content">
+        <figure>
+          <div class="media">
+            <img src="media/moon.jpg" alt="An early photograph of the full moon" style="object-position:50% 40%">
+            <span class="fmt wide">16:9 long-form</span>
+            <span class="fmt tall">9:16 Shorts</span>
+          </div>
+          <figcaption>Image: John Adams Whipple, The Moon, 1857–60.</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>AI content creation</h3>
+          <p>Complete videos made with AI tools. I take the idea through script, voiceover and generated visuals to the final export.</p>
+          <ul><li>Idea, script and voiceover</li><li>AI-generated visuals in a consistent style</li><li>Long-form videos and Shorts</li></ul>
+        </div>
+      </article>
+
+      <article class="svc" id="documentary">
+        <figure>
+          <div class="media">
+            <video id="docv" autoplay muted loop playsinline poster="media/doc.jpg"><source src="media/doc.mp4" type="video/mp4"></video>
+            <div class="lower"><strong id="lt1">Giza, Egypt</strong><span id="lt2">Félix Bonfils · 1860s</span></div>
+          </div>
+          <figcaption>A documentary-style loop made for this site from three 19th-century photographs.</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Documentary-style videos</h3>
+          <p>Narrated documentaries on history, business, biography and mysteries. Every claim is checked against sources before it reaches the script.</p>
+          <ul><li>Fact-checked script with sources</li><li>Archive material and AI visuals</li><li>Narration, titles and lower thirds</li></ul>
+        </div>
+      </article>
+
+      <article class="svc" id="animation">
+        <figure>
+          <div class="media" style="background:#17110c">
+            <video autoplay muted loop playsinline poster="media/horse.jpg" style="object-fit:contain"><source src="media/horse.mp4" type="video/mp4"></video>
+          </div>
+          <figcaption>Twelve photographs by Eadweard Muybridge, 1887, played back at 12 frames a second.</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>YouTube animation</h3>
+          <p>Animated explainers and stories in the styles that hold attention on YouTube, timed to the narration word by word.</p>
+          <ul><li>Stickman and 2D cartoon explainers</li><li>Map animation and motion graphics</li><li>Shot plans built from the script</li></ul>
+        </div>
+      </article>
+
+      <article class="svc" id="research">
+        <figure>
+          <div class="media">
+            <img src="media/alexandria.jpg" alt="A hand-coloured 1575 map of Alexandria">
+            <svg class="route" viewBox="0 0 100 62.5" preserveAspectRatio="none" aria-hidden="true"><path d="M20 49 C 30 30, 44 44, 55 30 S 74 20, 80 14"/></svg>
+            <span class="pin" style="left:20%;top:78.4%"></span>
+            <span class="pin" style="left:80%;top:22.4%"></span>
+            <span class="tag" style="left:20%;top:78.4%">Question</span>
+            <span class="tag" style="left:80%;top:22.4%;transform:translate(calc(-100% - 12px),-50%)">Sourced answer</span>
+          </div>
+          <figcaption>Image: Georg Braun, Map of Alexandria, 1575.</figcaption>
+        </figure>
+        <div class="txt">
+          <h3>Deep research for videos and channels</h3>
+          <p>Research you can build one video or a whole channel on. I find what the niche is watching, what is missing, and what is true.</p>
+          <ul><li>Niche and competitor analysis</li><li>Video ideas with title and thumbnail direction</li><li>Sourced research briefs, ready to script</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="media/fencer.jpg" alt="A multiple-exposure photograph tracing a fencer's lunge">
+    <div class="wrap">
+      <h2>Every frame earns its place.</h2>
+      <p>Image: Georges Demenÿ, Fencer, 1906.</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <p class="caps muted">Process</p>
+      <h2 style="margin-top:12px">How a video gets made</h2>
+      <ol class="steps">
+        <li><strong>Research</strong><span>The topic, the niche and what already performs, with a source for every claim.</span></li>
+        <li><strong>Script</strong><span>A hook, an intro and clear chapters, written to be spoken.</span></li>
+        <li><strong>Voiceover</strong><span>Your own recording or an AI voice, timed word by word.</span></li>
+        <li><strong>Visuals</strong><span>AI shots and animation in the chosen style, planned from the script.</span></li>
+        <li><strong>Edit and deliver</strong><span>Cut, captions, music and sound, then the final file.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="looks" id="looks">
+    <div class="wrap">
+      <p class="caps">Styles I work in</p>
+      <ul>
+        <li>Evidence-board documentary <small>16:9</small></li>
+        <li>Archive photo documentary <small>16:9 · 9:16</small></li>
+        <li>Map explainer <small>16:9 · 9:16</small></li>
+        <li>Stickman explainer <small>16:9 · 9:16</small></li>
+        <li>2D cartoon story <small>9:16</small></li>
+        <li>Motion graphics <small>16:9</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <img src="media/cygnus.jpg" alt="">
+    <div class="wrap">
+      <p class="caps muted">Contact</p>
+      <h2>Have a video or a channel in mind?</h2>
+      <div><a class="phone" href="tel:+2348062424559">+234 806 242 4559</a></div>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/2348062424559" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn ghost" href="tel:+2348062424559">Call</a>
+        <button class="btn ghost" type="button" id="copy">Copy number</button>
+      </div>
+      <p class="where">Badmus Adewale · Nigeria</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>© 2026 Badmus Adewale</strong></p>
+    <div>
+      <p><strong>About the visuals.</strong> The photographs, prints and map are public-domain works from The Metropolitan Museum of Art's Open Access collection. The eclipse, horse and documentary loops were made for this site from those images.</p>
+      <p>H. A. Lawrence, Solar Eclipse from Caroline Island, 1883 · Paul Henry, A Section of the Constellation Cygnus, 1885 · Félix Bonfils, Pyramides et le Sphinx, 1860s–70s · William Henry Fox Talbot, View of the Boulevards of Paris, 1843 · James Wallace Black, Boston, as the Eagle and the Wild Goose See It, 1860 · Johann Adam Seupel, A Comet Above Strasbourg at Night.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids=document.querySelectorAll('video');
+  vids.forEach(function(v){
+    if(reduce){v.removeAttribute('autoplay');try{v.pause()}catch(e){}return}
+    var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
+  });
+  // lower third follows the documentary loop (three shots, 4.8s each)
+  var d=document.getElementById('docv'),a=document.getElementById('lt1'),b=document.getElementById('lt2');
+  var caps=[['Giza, Egypt','Félix Bonfils · 1860s'],['Paris, the boulevards','W. H. Fox Talbot · 1843'],['Boston from a balloon','J. W. Black · 1860']],cur=0;
+  if(d)d.addEventListener('timeupdate',function(){
+    var i=Math.floor(((d.currentTime+0.5)%14.4)/4.8)%3;
+    if(i!==cur){cur=i;a.textContent=caps[i][0];b.textContent=caps[i][1]}
+  });
+  // timecode beside the filmstrip playhead
+  var tc=document.getElementById('tc');
+  if(tc&&!reduce){var t0=performance.now();setInterval(function(){
+    var s=((performance.now()-t0)/1000)%9,f=Math.floor((s%1)*24);
+    tc.textContent='00:00:0'+Math.floor(s)+':'+(f<10?'0':'')+f;
+  },80)}
+  var btn=document.getElementById('copy');
+  btn.addEventListener('click',function(){
+    var done=function(ok){btn.textContent=ok?'Number copied':'+234 806 242 4559';setTimeout(function(){btn.textContent='Copy number'},2200)};
+    try{navigator.clipboard.writeText('+2348062424559').then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+})();
+</script>
+</body>
+</html>
